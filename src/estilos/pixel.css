@@ -1,0 +1,133 @@
+.pixel {
+    height: 100px;
+    width: 100px;
+    background-color: white;
+    border: none;
+    transition: all 0.5s ease;
+    display: flex;
+}
+
+.pixel:active {
+    transform: scale(0.9);
+}
+
+.PixelAzul:active {
+    transform: scale(0.9);
+}
+
+.PixelRojo:active {
+    transform: scale(0.9);
+}
+
+.PixelMorado:active {
+    transform: scale(0.9);
+}
+
+
+.falso:active {
+    transform: scale(0.9);
+}
+
+.contenedor-principal {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    height: 100vh;
+    width: 100%;
+    align-items: center;
+}
+
+.manejo-colores {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    height: 20vh;
+    align-items: center;
+}
+
+.cajaPixel {
+    height: 100vh;
+    width: 100%;
+    background-color:aqua;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.rojo {
+    background-color: red;
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+}
+
+.azul {
+    background-color: blue;
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+}
+
+.morado {
+    background-color: blueviolet;
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+}
+
+.verdadero {
+    background-color: green;
+    height: 100px;
+    width: 100px;
+    border: none;
+    display: flex;
+}
+
+.falso {
+    background-color: white;
+    height: 100px;
+    width: 100px;
+    border: none;
+    display: flex;
+    transition: all 0.5s ease;
+}
+
+.PixelAzul {
+    background-color: blue;
+    height: 100px;
+    width: 100px;
+    border: none;
+    display: flex;
+    transition: all 0.5s ease;
+}
+
+.PixelMorado {
+    background-color: blueviolet;
+    height: 100px;
+    width: 100px;
+    border: none;
+    display: flex;
+    transition: all 0.5s ease;
+}
+
+.PixelRojo {
+    background-color: red;
+    height: 100px;
+    width: 100px;
+    border: none;
+    display: flex;
+    transition: all 0.5s ease;
+}
+
+.prueba {
+    height: 100px;
+    width: 100px;
+    font-size: 18px;
+}

@@ -15,13 +15,26 @@ function Pixel (){
     const pruebaMorado = useRef(false)
 
     //cada [0] es un pixel
-    let pixeles = [
-        [1], [1], [1], [1], [1],
-        [1], [1], [1], [1], [1],
-        [1], [1], [1], [1], [1],
-        [1], [1], [1], [1], [1],
-        [1], [1], [1], [1], [1],
-    ]
+    // 1 = blanco
+    // 2 = rojo
+    // 3 = morado
+    // 4 = azul
+
+    // const [pixeles, setPixeles] = [
+    //     [1], [1], [1], [1], [1],
+    //     [1], [1], [1], [1], [1],
+    //     [1], [1], [1], [1], [1],
+    //     [1], [1], [1], [1], [1],
+    //     [1], [1], [1], [1], [1],
+    // ]
+
+    const [pixeles, setPixeles] = useState([
+        [1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1],
+    ])
     //ejemplo de lo que esta pasando 
 
     //let animales = ["leon", "perro", "gato", "iguana", "camaleon"]
@@ -33,7 +46,9 @@ function Pixel (){
         return pixeles.map((filas, indiceFilas) => (
             <div className="pixel" key={indiceFilas}>
                 {filas.map((columna, indiceColumna) => (
-                    <button className={manejoPixelClases()} onClick={manejoPixelFuncion} key={indiceColumna}> 
+                    <button 
+                    className={manejoPixelClases(indiceFilas, indiceColumna)} 
+                    onClick={()=> manejoPixelFuncion(indiceFilas, indiceColumna)} key={indiceColumna}> 
                         {columna}
                     </button>
                 ))}
@@ -47,14 +62,22 @@ function Pixel (){
 
 //renderizado
 
-    const manejoPixelFuncion = ()=> {
+    const manejoPixelFuncion = (fila, columna)=> {
+        const pixelesRenovados = pixeles.map(f => [...f])
+
         if (pruebaRojo.current) {
+            pixelesRenovados[fila][columna] = 2
+            setPixeles(pixelesRenovados)
             setRojo(!rojo)
-            return "rojo"
+            return "PixelRojo"
         } else if (pruebaMorado.current) {
+            pixelesRenovados[fila][columna] = 3
+            setPixeles(pixelesRenovados)
             SetMorado(!morado)
             return "morado"
         } else if (pruebaAzul.current) {
+            pixelesRenovados[fila][columna] = 4
+            setPixeles(pixelesRenovados)
             setAzul(!azul)
             return "azul"
         } else {
@@ -63,14 +86,19 @@ function Pixel (){
     }
 
 //manejo del color del pixel
+    // const evaluador = (fila, columna)=> {
+    //     pixeles[fila][columna] 
+    // }
 
-    const manejoPixelClases = ()=> {
-        if (pruebaRojo.current) {
-            return "PixelRojo"
-        } else if (pruebaMorado.current){
-            return "PixelMorado"
-        } else if (pruebaAzul.current) {
-            return "PixelAzul"
+    const manejoPixelClases = (fila, columna)=> {
+        const valorPixel = pixeles[fila][columna]
+
+        if (valorPixel === 2) {
+            return "PixelRojo";
+        } else if (valorPixel === 3) {
+            return "PixelMorado";
+        } else if (valorPixel === 4) {
+            return "PixelAzul";
         } else {
             return "falso"
         }

@@ -1,133 +1,143 @@
-.pixel {
-    height: 100px;
-    width: 100px;
-    background-color: white;
-    border: none;
-    transition: all 0.5s ease;
-    display: flex;
-}
+/* Clases importantes, controlan el manejo */
 
-.pixel:active {
-    transform: scale(0.9);
-}
-
-.PixelAzul:active {
-    transform: scale(0.9);
-}
-
-.PixelRojo:active {
-    transform: scale(0.9);
-}
-
-.PixelMorado:active {
-    transform: scale(0.9);
-}
-
-
-.falso:active {
-    transform: scale(0.9);
-}
-
-.contenedor-principal {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    height: 100vh;
+.cajaPixel{
+    background-color: darkviolet;
     width: 100%;
-    align-items: center;
-}
+    height: 65vh;
 
-.manejo-colores {
-    display: flex;
-    justify-content: space-around;
-    width: 100%;
-    height: 20vh;
-    align-items: center;
-}
-
-.cajaPixel {
-    height: 100vh;
-    width: 100%;
-    background-color:aqua;
     display: flex;
     justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
+    align-items: center
 }
 
+.contenedor-principal-pixeles{
+    width: 100%;
+    height: 85vh;
+}
+
+
+.manejo-colores {
+    background-color: black;
+    width: 100%;
+    height: 20vh;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.manejo-colores-alineamiento {
+    background-color: fuchsia;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    width: 70%;
+}
+
+/* Clases para los colores*/
+
 .rojo {
-    background-color: red;
     height: 50px;
     width: 50px;
-    border-radius: 50%;
     border: none;
-    display: flex;
+    border-radius: 50%;
+    background-color: red;
 }
 
 .azul {
-    background-color: blue;
     height: 50px;
     width: 50px;
-    border-radius: 50%;
     border: none;
-    display: flex;
+    border-radius: 50%;
+    background-color: blue;
 }
 
 .morado {
-    background-color: blueviolet;
     height: 50px;
     width: 50px;
-    border-radius: 50%;
     border: none;
-    display: flex;
+    border-radius: 50%;
+    background-color: purple;
 }
 
-.verdadero {
-    background-color: green;
-    height: 100px;
-    width: 100px;
+.amarillo {
+    height: 50px;
+    width: 50px;
     border: none;
-    display: flex;
+    border-radius: 50%;
+    background-color: yellow;
+}
+
+.negro {
+    height: 50px;
+    width: 50px;
+    border: none;
+    border-radius: 50%;
+    background-color: black;
+}
+
+.verde {
+    height: 50px;
+    width: 50px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgb(0, 255, 0);
+}
+
+.inicio-cuadricula {
+    height: 100px;
+    width: 200px;
+    border: none;
+    background-color: white;
+    color: black;
+    border-radius: 18px;
+    font-size: 32px;
 }
 
 .falso {
+    height: 50px;
+    width: 50px;
     background-color: white;
-    height: 100px;
-    width: 100px;
-    border: none;
-    display: flex;
-    transition: all 0.5s ease;
-}
-
-.PixelAzul {
-    background-color: blue;
-    height: 100px;
-    width: 100px;
-    border: none;
-    display: flex;
-    transition: all 0.5s ease;
-}
-
-.PixelMorado {
-    background-color: blueviolet;
-    height: 100px;
-    width: 100px;
-    border: none;
-    display: flex;
-    transition: all 0.5s ease;
+    border: 1px solid black;
 }
 
 .PixelRojo {
+    height: 50px;
+    width: 50px;
     background-color: red;
-    height: 100px;
-    width: 100px;
-    border: none;
-    display: flex;
-    transition: all 0.5s ease;
+    border: 1px solid black;
 }
 
-.prueba {
-    height: 100px;
-    width: 100px;
-    font-size: 18px;
+.PixelAzul {
+    height: 50px;
+    width: 50px;
+    background-color: blue;
 }
+
+.PixelVerde {
+    height: 50px;
+    width: 50px;
+    background-color: green;
+    border: 1px solid black;
+}
+
+.PixelAmarillo {
+    height: 50px;
+    width: 50px;
+    background-color: yellow;
+    border: 1px solid black;
+}
+
+.PixelNegro {
+    height: 50px;
+    width: 50px;
+    background-color: black;
+    border: 1px solid black;
+}
+
+.PixelMorado {
+    height: 50px;
+    width: 50px;
+    background-color: purple;
+}
+

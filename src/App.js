@@ -4,7 +4,13 @@ import Pixel from './componentes/pixel';
 function App() {
   return (
     <div className="App">
-      <Pixel/>
+      <header className="cabecera">
+        <h1>PixelArt</h1>
+      </header>
+
+      <div className="contenedor-principal">
+        <Pixel/>
+      </div>
     </div>
   );
 }

@@ -1,24 +1,33 @@
 import React, { useState, useRef } from "react";
+import Cabecera from "./cabecera";
 import "../estilos/pixel.css"
 import clsx from "clsx";
 
 function Pixel (){
 
-    const [pixel, setPixel] = useState(true)
     const [activo, setActivo] = useState(false)
     const [rojo, setRojo] = useState(false)
     const [morado, SetMorado] = useState(false)
     const [azul, setAzul] = useState(false)
+    const [amarillo, setAmarillo] = useState(false)
+    const [negro, setNegro] = useState(false)
+    const [verde, setVerde] = useState(false)
 
     const pruebaRojo = useRef(false)
     const pruebaAzul = useRef(false)
     const pruebaMorado = useRef(false)
+    const pruebaAmarillo = useRef(false)
+    const pruebaNegro = useRef(false)
+    const pruebaVerde = useRef(false)
 
     //cada [0] es un pixel
     // 1 = blanco
     // 2 = rojo
     // 3 = morado
     // 4 = azul
+    // 5 = amarillo
+    // 6 = negro
+    // 7 = verde
 
     // const [pixeles, setPixeles] = [
     //     [1], [1], [1], [1], [1],
@@ -80,6 +89,21 @@ function Pixel (){
             setPixeles(pixelesRenovados)
             setAzul(!azul)
             return "azul"
+        } else if (pruebaAmarillo.current) {
+            pixelesRenovados[fila][columna] = 5
+            setPixeles(pixelesRenovados)
+            setAmarillo(!amarillo)
+            return "amarillo"
+        } else if (pruebaNegro.current) {
+            pixelesRenovados[fila][columna] = 6
+            setPixeles(pixelesRenovados)
+            setNegro(!negro)
+            return "negro"
+        } else if (pruebaVerde.current) {
+            pixelesRenovados[fila][columna] = 7
+            setPixeles(pixelesRenovados)
+            setVerde(!verde)
+            return "verde"
         } else {
             return "falso"
         }
@@ -99,26 +123,42 @@ function Pixel (){
             return "PixelMorado";
         } else if (valorPixel === 4) {
             return "PixelAzul";
+        } else if (valorPixel === 5) {
+            return "PixelAmarillo"
+        } else if (valorPixel === 6) {
+            return "PixelNegro"
+        } else if (valorPixel === 7) {
+            return "PixelVerde"
         } else {
             return "falso"
         }
     }
 
-//validación por colores
+//validaciónnes por colores
 
     const colorRojo = ()=> {
+        if (pruebaAmarillo.current || pruebaNegro.current || pruebaAzul.current || pruebaMorado.current || pruebaVerde.current) {
+            pruebaVerde.current = false;
+            pruebaAmarillo.current = false;
+            pruebaNegro.current = false;
+            pruebaMorado.current = false;
+            pruebaAzul.current = false; 
+
+            pruebaRojo.current = true
+        }
+
         console.log("estoy rojo internamente")
         pruebaRojo.current = true
     }
 
     const colorAzul = ()=> {
-        if (pruebaMorado.current) {
-            pruebaMorado.current = false
-            pruebaAzul.current = true
-        }
+        if (pruebaRojo.current || pruebaNegro.current || pruebaAmarillo.current || pruebaMorado.current || pruebaVerde.current) {
+            pruebaVerde.current = false;
+            pruebaRojo.current = false;
+            pruebaNegro.current = false;
+            pruebaMorado.current = false;
+            pruebaAmarillo.current = false; 
 
-        if (pruebaRojo.current) {
-            pruebaRojo.current = false
             pruebaAzul.current = true
         }
 
@@ -127,8 +167,13 @@ function Pixel (){
     }
 
     const colorMorado = ()=> {
-        if (pruebaRojo.current) {
-            pruebaRojo.current = false
+        if (pruebaRojo.current || pruebaNegro.current || pruebaAzul.current || pruebaAmarillo.current || pruebaVerde.current) {
+            pruebaVerde.current = false;
+            pruebaRojo.current = false;
+            pruebaNegro.current = false;
+            pruebaAmarillo.current = false;
+            pruebaAzul.current = false; 
+
             pruebaMorado.current = true
         }
 
@@ -136,32 +181,95 @@ function Pixel (){
         console.log(pruebaMorado.current)
     }
 
+    const colorAmarillo = ()=> {
+        if (pruebaRojo.current || pruebaNegro.current || pruebaAzul.current || pruebaMorado.current || pruebaVerde.current) {
+            pruebaVerde.current = false;
+            pruebaRojo.current = false;
+            pruebaNegro.current = false;
+            pruebaMorado.current = false;
+            pruebaAzul.current = false; 
+
+            pruebaAmarillo.current = true
+        }
+        pruebaAmarillo.current = true
+    }
+
+    const colorNegro = ()=> {
+        if (pruebaRojo.current || pruebaAmarillo.current || pruebaAzul.current || pruebaMorado.current || pruebaVerde.current) {
+            pruebaVerde.current = false;
+            pruebaRojo.current = false;
+            pruebaAmarillo.current = false;
+            pruebaMorado.current = false;
+            pruebaAzul.current = false; 
+
+            pruebaNegro.current = true
+        }
+
+        pruebaNegro.current = true
+    }
+
+    const colorVerde = ()=> {
+        if (pruebaRojo.current || pruebaAmarillo.current || pruebaAzul.current || pruebaMorado.current || pruebaNegro.current) {
+            pruebaNegro.current = false;
+            pruebaRojo.current = false;
+            pruebaAmarillo.current = false;
+            pruebaMorado.current = false;
+            pruebaAzul.current = false; 
+
+            pruebaVerde.current = true
+        }
+
+        pruebaVerde.current = true
+    }
+
     return (
-        <div className="contenedor-principal">
+        <div className="contenedor-principal-pixeles">
             <div className="cajaPixel">
-                {activo ? cargaPixeles() : null}
+                <div className="manejador-cajaPixel">
+                    {activo ? cargaPixeles() : null}
+                </div>
             </div>
 
             <div className="manejo-colores">
-                <div>
-                    <button className="rojo" onClick={colorRojo}>
+                <div className="manejo-colores-alineamiento">
+                    <div>
+                        <button className="rojo" onClick={colorRojo}>
 
-                    </button>
+                        </button>
+                    </div>
+
+                    <div>
+                        <button className="azul" onClick={colorAzul}>
+
+                        </button>
+                    </div>
+
+                    <div>
+                        <button className="morado" onClick={colorMorado}>
+
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <button className="amarillo" onClick={colorAmarillo}>
+
+                        </button>
+                    </div>
+
+                    <div>
+                        <button className="negro" onClick={colorNegro}>
+
+                        </button>
+                    </div>
+
+                    <div>
+                        <button className="verde" onClick={colorVerde}>
+
+                        </button>
+                    </div>
                 </div>
-
                 <div>
-                    <button className="azul" onClick={colorAzul}>
-
-                    </button>
-                </div>
-
-                <div>
-                    <button className="morado" onClick={colorMorado}>
-
-                    </button>
-                </div>
-                <div>
-                    <button className="prueba" onClick={manejadorActivo}>
+                    <button className="inicio-cuadricula" onClick={manejadorActivo}>
                         Iniciar
                     </button>
                 </div>

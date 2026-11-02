@@ -1,0 +1,40 @@
+[33m1adcf[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m Se agregaron más colores y se corrigieron los estilos, el codigo fue optimizado y los estilos también, todavia hay que mejorar los estilos y quizas buscar más funcionalidades
+src/App.css
+src/App.js
+src/componentes/cabecera.jsx
+src/componentes/pixel.jsx
+src/estilos/pixel.css
+[33me8308[m Fue arreglado el bug ya anterior dicho y la logica fue mejorada, ahora solo faltan los estilos
+src/componentes/pixel.jsx
+[33m15848[m Se agrego la estructura del proyecto, se creo la matriz para los pixeles, tiene un error, y es que todavia tienen un comportamiento grupal, osea que si uno es rojo, todos son rojos
+.gitignore
+package-lock.json
+package.json
+src/App.css
+src/App.js
+src/componentes/pixel.jsx
+src/estilos/pixel.css
+[33md1441[m Creando el proyecto y carpetas necesarias para el desarrollo del mismo
+src/App.css
+src/App.js
+src/index.css
+src/logo.svg
+[33m80d38[m Initialize project using Create React App
+.gitignore
+README.md
+package-lock.json
+package.json
+public/favicon.ico
+public/index.html
+public/logo192.png
+public/logo512.png
+public/manifest.json
+public/robots.txt
+src/App.css
+src/App.js
+src/App.test.js
+src/index.css
+src/index.js
+src/logo.svg
+src/reportWebVitals.js
+src/setupTests.js

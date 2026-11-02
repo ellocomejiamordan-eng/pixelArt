@@ -37,6 +37,7 @@ function Pixel (){
     //     [1], [1], [1], [1], [1],
     // ]
 
+    //cuadricula 5x5
     const [pixeles, setPixeles] = useState([
         [1, 1, 1, 1, 1],
         [1, 1, 1, 1, 1],
@@ -44,6 +45,9 @@ function Pixel (){
         [1, 1, 1, 1, 1],
         [1, 1, 1, 1, 1],
     ])
+
+    //cuadricula 16x16, desarrollar mañana
+    
     //ejemplo de lo que esta pasando 
 
     //let animales = ["leon", "perro", "gato", "iguana", "camaleon"]
@@ -269,9 +273,17 @@ function Pixel (){
                     </div>
                 </div>
                 <div>
-                    <button className="inicio-cuadricula" onClick={manejadorActivo}>
+                    <div className="caja-desbordamiento">
+                        <button className="inicio-cuadricula" onClick={manejadorActivo}>
+                            Iniciar
+                        </button>
+                        <button className="inicio-cuadricula" onClick={manejadorActivo}>
+                            Iniciar
+                        </button>
+                    </div>
+                    {/* <button className="inicio-cuadricula" onClick={manejadorActivo}>
                         Iniciar
-                    </button>
+                    </button> */}
                 </div>
             </div>
         </div>

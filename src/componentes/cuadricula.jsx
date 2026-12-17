@@ -4,6 +4,8 @@ import React from "react";
 
 function Cuadricula(){
 
+    const [activo, setActivo] = useState(false)
+    const [activoPixel, setActivoPixel] = useState(false)
     const [colorRojo, setColorRojo] = useState(false) 
     const [colorMorado, setColorMorado] = useState(false)
     const [colorAmarillo, setAmarillo] = useState(false)
@@ -36,6 +38,17 @@ function Cuadricula(){
             [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
             [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
     ])
+
+    //mostrar la cuadricula en pantalla
+    const manejadorActivo = ()=> {
+        setActivo(!activo)
+        setActivoPixel(false)
+    }
+
+    const manejadorActivoPixel = ()=> {
+        setActivoPixel(!activoPixel)
+        setActivo(false)
+    }
 
 //Se encarga de renderizar los elementos
     const mostrarCuadricula = ()=> {
@@ -197,32 +210,50 @@ function Cuadricula(){
 
     return(
         <div className="reconocer">
-            {mostrarCuadricula()}
+            <div className="cajaPixel">
+                <div className="manejador-cajaPixel">
+                    {mostrarCuadricula()}           
+                </div>
+            </div>
 
-            <div>
-                <button onClick={manejoRojo}>
-                    Rojo
-                </button>
+            <div className="manejo-colores-cuadricula">
+                <div className="manejo-colores-alineamiento">
+                    <div>
+                        <button className="rojo" onClick={manejoRojo}>
 
-                <button onClick={manejoAzul}>
-                    Azul
-                </button>
+                        </button>
+                    </div>
 
-                <button onClick={manejoAmarillo}>
-                    Amarillo
-                </button>
+                    <div>
+                        <button className="azul" onClick={manejoAzul}>
 
-                <button onClick={manejoNegro}>
-                    Negro
-                </button>
+                        </button>
+                    </div>
 
-                <button onClick={manejoVerde}>
-                    Verde
-                </button>
+                    <div>
+                        <button className="morado" onClick={manejoMorado}>
 
-                <button onClick={manejoMorado}>
-                    Morado
-                </button>
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <button className="amarillo" onClick={manejoAmarillo}>
+
+                        </button>
+                    </div>
+
+                    <div>
+                        <button className="negro" onClick={manejoNegro}>
+
+                        </button>
+                    </div>
+
+                    <div>
+                        <button className="verde" onClick={manejoVerde}>
+
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     )

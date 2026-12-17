@@ -6,6 +6,7 @@ function Pixel (){
 
     //Colores para los renders
     const [activo, setActivo] = useState(false)
+    const [activoPixel, setActivoPixel] = useState(false)
     const [rojo, setRojo] = useState(false)
     const [morado, SetMorado] = useState(false)
     const [azul, setAzul] = useState(false)
@@ -105,6 +106,12 @@ function Pixel (){
  //mostrar la cuadricula en pantalla
     const manejadorActivo = ()=> {
         setActivo(!activo)
+        setActivoPixel(false)
+    }
+
+    const manejadorActivoPixel = ()=> {
+        setActivoPixel(!activoPixel)
+        setActivo(false)
     }
 
 //renderizado, para cuando haces click en un pixel
@@ -260,10 +267,11 @@ function Pixel (){
                 <div className="manejador-cajaPixel">
                     
                     {activo ? <Cuadricula /> : null}
+                    {activoPixel ? cargaPixeles() : null}
                 </div>
             </div>
 
-            <div className="manejo-colores">
+            <div className={activo ? "disable" : "manejo-colores"}>
                 <div className="manejo-colores-alineamiento">
                     <div>
                         <button className="rojo" onClick={colorRojo}>
@@ -303,11 +311,11 @@ function Pixel (){
                 </div>
                 <div>
                     <div className="caja-desbordamiento">
-                        <button className="inicio-cuadricula" onClick={cargaPixeles}>
-                            Iniciar
+                        <button className="inicio-cuadricula" onClick={manejadorActivoPixel}>
+                            5x5
                         </button>
                         <button className="inicio-cuadricula" onClick={manejadorActivo}>
-                            Iniciar
+                            16x16
                         </button>
                     </div>
                 </div>

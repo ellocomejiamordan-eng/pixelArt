@@ -1,10 +1,10 @@
 import React, { useState, useRef } from "react";
-import Cabecera from "./cabecera";
 import "../estilos/pixel.css"
-import clsx from "clsx";
+import Cuadricula from "./cuadricula";
 
 function Pixel (){
 
+    //Colores para los renders
     const [activo, setActivo] = useState(false)
     const [rojo, setRojo] = useState(false)
     const [morado, SetMorado] = useState(false)
@@ -13,6 +13,7 @@ function Pixel (){
     const [negro, setNegro] = useState(false)
     const [verde, setVerde] = useState(false)
 
+    //
     const pruebaRojo = useRef(false)
     const pruebaAzul = useRef(false)
     const pruebaMorado = useRef(false)
@@ -46,15 +47,47 @@ function Pixel (){
         [1, 1, 1, 1, 1],
     ])
 
-    //cuadricula 16x16, desarrollar mañana
+    //cuadricula 16x16
+    const [cuadricula, setCuadricula] = useState([
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+    ])
     
-    //ejemplo de lo que esta pasando 
+    const cargaCuadricula = ()=> {
+        return cuadricula.map((pixelCuadricula, indicePixelCuadricula) => (
+            <div className="pixel" key={indicePixelCuadricula}>
+                {pixelCuadricula.map((valorColumnaCuadricula, indiceColumnaCuadricula)=> (
+                    <button 
+                    className={manejoPixelClases(indicePixelCuadricula, indiceColumnaCuadricula)} 
+                    onClick={()=> manejoPixelFuncion(indicePixelCuadricula, indiceColumnaCuadricula)} key={valorColumnaCuadricula}> 
+                        {valorColumnaCuadricula}
+                    </button>
+                ))}
+            </div>
+        ))
+    }
+    
+//ejemplo de lo que esta pasando 
 
-    //let animales = ["leon", "perro", "gato", "iguana", "camaleon"]
+//let animales = ["leon", "perro", "gato", "iguana", "camaleon"]
 
-    //const filtadrorAnimales = animales.map((elementos, indice) => console.log(`El animal ${elementos} esta en la posicion ${indice}`))
-    //console.log(filtadrorAnimales)
-
+//const filtadrorAnimales = animales.map((elementos, indice) => console.log(`El animal ${elementos} esta en la posicion ${indice}`))
+//console.log(filtadrorAnimales)
+    
     const cargaPixeles = ()=> {
         return pixeles.map((filas, indiceFilas) => (
             <div className="pixel" key={indiceFilas}>
@@ -69,12 +102,12 @@ function Pixel (){
         ))
     }
 
+ //mostrar la cuadricula en pantalla
     const manejadorActivo = ()=> {
         setActivo(!activo)
     }
 
-//renderizado
-
+//renderizado, para cuando haces click en un pixel
     const manejoPixelFuncion = (fila, columna)=> {
         const pixelesRenovados = pixeles.map(f => [...f])
 
@@ -113,11 +146,7 @@ function Pixel (){
         }
     }
 
-//manejo del color del pixel
-    // const evaluador = (fila, columna)=> {
-    //     pixeles[fila][columna] 
-    // }
-
+//Asignación de clases dependiendo del valor del pixel
     const manejoPixelClases = (fila, columna)=> {
         const valorPixel = pixeles[fila][columna]
 
@@ -139,7 +168,6 @@ function Pixel (){
     }
 
 //validaciónnes por colores
-
     const colorRojo = ()=> {
         if (pruebaAmarillo.current || pruebaNegro.current || pruebaAzul.current || pruebaMorado.current || pruebaVerde.current) {
             pruebaVerde.current = false;
@@ -230,7 +258,8 @@ function Pixel (){
         <div className="contenedor-principal-pixeles">
             <div className="cajaPixel">
                 <div className="manejador-cajaPixel">
-                    {activo ? cargaPixeles() : null}
+                    
+                    {activo ? <Cuadricula /> : null}
                 </div>
             </div>
 
@@ -274,16 +303,13 @@ function Pixel (){
                 </div>
                 <div>
                     <div className="caja-desbordamiento">
-                        <button className="inicio-cuadricula" onClick={manejadorActivo}>
+                        <button className="inicio-cuadricula" onClick={cargaPixeles}>
                             Iniciar
                         </button>
                         <button className="inicio-cuadricula" onClick={manejadorActivo}>
                             Iniciar
                         </button>
                     </div>
-                    {/* <button className="inicio-cuadricula" onClick={manejadorActivo}>
-                        Iniciar
-                    </button> */}
                 </div>
             </div>
         </div>

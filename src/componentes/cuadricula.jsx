@@ -1,7 +1,5 @@
 import { useState, useRef } from "react";
 import "../estilos/pixel.css"
-import React from "react";
-import { Link } from "react-router";
 
 function Cuadricula(){
 

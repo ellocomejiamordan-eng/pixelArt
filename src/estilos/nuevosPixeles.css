@@ -1,0 +1,342 @@
+/* Clases importantes, controlan el manejo */
+
+.cajaPix{
+    width: 100%;
+    min-height: 65vh;
+    margin: 0px 0px 60px 0px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center
+}
+
+.manejador-cajaPix {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+    outline: 1px solid black;
+}
+
+.contenedor-principal-pix{
+    width: 100%;
+    min-height: 85vh;
+}
+
+
+.manejo-colour {
+    background-color: black;
+    width: 100%;
+    min-height: 20vh;
+    padding: 30px 0px;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.manejo-colores-alingment {
+    background-color: white;
+    padding: 20px 0px;
+    border-radius: 48px;
+    width: 70%;
+
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-evenly;
+}
+
+.caja-desbordamiento {
+    width: 300px;
+    height: 100px;
+    background-color: darkred;
+
+    overflow-y: scroll;
+    scroll-behavior: smooth;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.disable {
+    display: none;
+} 
+
+.reconoccer {
+    width: 100%;
+}
+
+/* Clases para los colores*/
+
+.red {
+    height: 50px;
+    width: 50px;
+    border: 1px solid black;
+    border-radius: 50%;
+    background-color: red;
+    transition: all 0.4s ease;
+}
+
+.blue {
+    height: 50px;
+    width: 50px;
+    border: 1px solid black;
+    border-radius: 50%;
+    background-color: blue;
+    transition: all 0.4s ease;
+}
+
+.purple {
+    height: 50px;
+    width: 50px;
+    border: 1px solid black;
+    border-radius: 50%;
+    background-color: purple;
+    transition: all 0.4s ease;
+}
+
+.yellow {
+    height: 50px;
+    width: 50px;
+    border: 1px solid black;
+    border-radius: 50%;
+    background-color: yellow;
+    transition: all 0.4s ease;
+}
+
+.black {
+    height: 50px;
+    width: 50px;
+    border: 1px solid black;
+    border-radius: 50%;
+    background-color: black;
+    transition: all 0.4s ease;
+}
+
+.green {
+    height: 50px;
+    width: 50px;
+    border: 1px solid black;
+    border-radius: 50%;
+    background-color: rgb(0, 255, 0);
+    transition: all 0.4s ease;
+}
+
+.white {
+    height: 50px;
+    width: 50px;
+    border: 1px solid black;
+    border-radius: 50%;
+    box-shadow: 0px 0px 10px 1px black;
+    background-color: rgb(255, 255, 255);
+    transition: all 0.4s ease;
+}
+
+.inicio-cuadricula {
+    height: 200px;
+    width: 200px;
+    border: none;
+    background-color: white;
+    color: black;
+    border-radius: 18px;
+    font-size: 32px;
+    margin: 0px 0px 10px 0px;
+    transition: all 0.5s ease;
+
+    flex-shrink: 0;
+    flex-basis: 100px;
+    max-height: 100px;
+}
+
+.fake {
+    height: 50px;
+    width: 50px;
+    background-color: white;
+    border: none;
+    margin: 0;
+    padding: 0;
+    outline: 0.1px solid gray;
+}
+
+.pixRojo {
+    height: 50px;
+    width: 50px;
+    background-color: red;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+ 
+.pixBlanco {
+    height: 50px;
+    width: 50px;
+    background-color: rgb(255, 255, 255);
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+ 
+.pixAzul {
+    height: 50px;
+    width: 50px;
+    background-color: blue;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pixVerde {
+    height: 50px;
+    width: 50px;
+    background-color: green;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pixAmarillo {
+    height: 50px;
+    width: 50px;
+    background-color: yellow;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pixNegro {
+    height: 50px;
+    width: 50px;
+    background-color: black;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pixMorado {
+    height: 50px;
+    width: 50px;
+    background-color: purple;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+.quita-espacio  {
+    display: flex;
+    gap: 0px;
+}
+
+.pixel {
+    display: flex;
+    gap: 0px;
+}
+
+/* Transiciones y efectos*/
+.inicio-cuadricula:active {
+    transform: scale(0.9);
+}
+
+.red:active{
+    transform: scale(0.9);
+}
+
+.white:active {
+    transform: scale(0.9);
+}
+
+.green:active{
+    transform: scale(0.9);
+}
+
+.purple:active{
+    transform: scale(0.9);
+}
+
+.yellow:active{
+    transform: scale(0.9);
+}
+
+.black:active{
+    transform: scale(0.9);
+}
+
+.blue:active{
+    transform: scale(0.9);
+}
+
+@media (max-width: 262px) {
+    .fake {
+        height: 40px;
+        width: 40px;
+        background-color: white;
+        border: none;
+        margin: 0;
+        padding: 0;
+        outline: 0.1px solid gray;
+    }
+
+    .pixRojo {
+        height: 40px;
+        width: 40px;
+        background-color: red;
+        border: none;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .pixBlanco {
+        height: 40px;
+        width: 40px;
+        background-color: rgb(255, 255, 255);
+        border: none;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .pixAzul {
+        height: 40px;
+        width: 40px;
+        background-color: blue;
+        border: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .pixVerde {
+        height: 40px;
+        width: 40px;
+        background-color: green;
+        border: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .pixAmarillo {
+        height: 40px;
+        width: 40px;
+        background-color: yellow;
+        border: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .pixNegro {
+        height: 40px;
+        width: 40px;
+        background-color: black;
+        border: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .pixMorado {
+        height: 40px;
+        width: 40px;
+        background-color: purple;
+        border: none;
+        margin: 0;
+        padding: 0;
+    }
+}

@@ -1,6 +1,7 @@
 import React, { useState, useRef } from "react";
 import "../estilos/pixel.css"
 import Cuadricula from "./cuadricula";
+import { Link } from "react-router";
 
 function Pixel (){
 
@@ -122,7 +123,7 @@ function Pixel (){
             pixelesRenovados[fila][columna] = 2
             setPixeles(pixelesRenovados)
             setRojo(!rojo)
-            return "PixelRojo"
+            return "rojo"
         } else if (pruebaMorado.current) {
             pixelesRenovados[fila][columna] = 3
             setPixeles(pixelesRenovados)
@@ -158,17 +159,17 @@ function Pixel (){
         const valorPixel = pixeles[fila][columna]
 
         if (valorPixel === 2) {
-            return "PixelRojo";
+            return "pixelRojo";
         } else if (valorPixel === 3) {
-            return "PixelMorado";
+            return "pixelMorado";
         } else if (valorPixel === 4) {
-            return "PixelAzul";
+            return "pixelAzul";
         } else if (valorPixel === 5) {
-            return "PixelAmarillo"
+            return "pixelAmarillo"
         } else if (valorPixel === 6) {
-            return "PixelNegro"
+            return "pixelNegro"
         } else if (valorPixel === 7) {
-            return "PixelVerde"
+            return "pixelVerde"
         } else {
             return "falso"
         }
@@ -264,14 +265,12 @@ function Pixel (){
     return (
         <div className="contenedor-principal-pixeles">
             <div className="cajaPixel">
-                <div className="manejador-cajaPixel">
-                    
-                    {activo ? <Cuadricula /> : null}
-                    {activoPixel ? cargaPixeles() : null}
+                <div className="manejador-cajaPixel">          
+                    {cargaPixeles()}
                 </div>
             </div>
 
-            <div className={activo ? "disable" : "manejo-colores"}>
+            <div className={"manejo-colores"}>
                 <div className="manejo-colores-alineamiento">
                     <div>
                         <button className="rojo" onClick={colorRojo}>
@@ -306,16 +305,6 @@ function Pixel (){
                     <div>
                         <button className="verde" onClick={colorVerde}>
 
-                        </button>
-                    </div>
-                </div>
-                <div>
-                    <div className="caja-desbordamiento">
-                        <button className="inicio-cuadricula" onClick={manejadorActivoPixel}>
-                            5x5
-                        </button>
-                        <button className="inicio-cuadricula" onClick={manejadorActivo}>
-                            16x16
                         </button>
                     </div>
                 </div>

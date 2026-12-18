@@ -1,12 +1,14 @@
 import { useState, useRef } from "react";
 import "../estilos/pixel.css"
 import React from "react";
+import { Link } from "react-router";
 
 function Cuadricula(){
 
     const [activo, setActivo] = useState(false)
     const [activoPixel, setActivoPixel] = useState(false)
     const [colorRojo, setColorRojo] = useState(false) 
+    const [colorBlanco, setBlanco] = useState(false)
     const [colorMorado, setColorMorado] = useState(false)
     const [colorAmarillo, setAmarillo] = useState(false)
     const [colorNegro, setNegro] = useState(false)
@@ -14,6 +16,7 @@ function Cuadricula(){
     const [colorAzul, setAzul] = useState(false)
 
     const rojo = useRef(false)
+    const blanco = useRef(false)
     const morado = useRef(false)
     const azul = useRef(false)
     const amarillo = useRef(false)
@@ -54,13 +57,13 @@ function Cuadricula(){
     const mostrarCuadricula = ()=> {
        return cuadricula.map((elementoFila, indiceFila) => {
             return (
-                <div key={indiceFila}>
+                <div className="quita-espacio" key={indiceFila}>
                     {elementoFila.map((elementoColumna, indiceColumna)=> {
                         return (
                             <button 
                              className= {manejoClase(indiceFila, indiceColumna)}
                              onClick={()=> manejoPixel(indiceFila, indiceColumna)} key={indiceColumna}>
-                                {elementoColumna}
+                                
                             </button>
                         )
                     })}
@@ -98,6 +101,10 @@ function Cuadricula(){
             valorPixel[fila][columna] = 7
             setCuadricula(valorPixel)
             setVerde(!verde)
+        } else if (blanco.current) {
+            valorPixel[fila][columna] = 8
+            setCuadricula(valorPixel)
+            setBlanco(!blanco)
         }
     }
 
@@ -117,7 +124,9 @@ function Cuadricula(){
             return "PixelNegro"
         } else if (valor === 7) {
             return "PixelVerde"
-        } else {
+        } else if (valor === 8){
+            return "PixelBlanco"
+        } else { 
             return "falso"
         }
             
@@ -126,12 +135,13 @@ function Cuadricula(){
     //manejo de los colores mediante uso de Ref
 
     const manejoRojo = ()=> {
-        if (verde.current || morado.current || azul.current || negro.current || amarillo.current) {
+        if (verde.current || morado.current || azul.current || negro.current || amarillo.current ||  blanco.current) {
             verde.current = false
             morado.current = false
             azul.current = false 
             negro.current = false
             amarillo.current = false
+            blanco.current = false
 
             rojo.current = true
         }
@@ -140,12 +150,13 @@ function Cuadricula(){
     }
 
     const manejoMorado = ()=> {
-        if (verde.current || rojo.current || azul.current || negro.current || amarillo.current) {
+        if (verde.current || rojo.current || azul.current || negro.current || amarillo.current ||  blanco.current) {
             verde.current = false
             rojo.current = false
             azul.current = false 
             negro.current = false
             amarillo.current = false
+            blanco.current = false
 
             morado.current = true
         }
@@ -153,12 +164,13 @@ function Cuadricula(){
     }
 
     const manejoAzul = ()=> {
-        if (verde.current || morado.current || rojo.current || negro.current || amarillo.current) {
+        if (verde.current || morado.current || rojo.current || negro.current || amarillo.current || blanco.current) {
             verde.current = false
             morado.current = false
             rojo.current = false 
             negro.current = false
             amarillo.current = false
+            blanco.current = false
 
             azul.current = true
         }
@@ -167,12 +179,13 @@ function Cuadricula(){
     }
 
     const manejoAmarillo = ()=> {
-        if (verde.current || morado.current || azul.current || negro.current || rojo.current) {
+        if (verde.current || morado.current || azul.current || negro.current || rojo.current || blanco.current) {
             verde.current = false
             morado.current = false
             azul.current = false 
             negro.current = false
             rojo.current = false
+            blanco.current = false
 
             amarillo.current = true
         }
@@ -181,12 +194,13 @@ function Cuadricula(){
     }
 
     const manejoNegro = ()=> {
-        if (verde.current || morado.current || azul.current || rojo.current || amarillo.current) {
+        if (verde.current || morado.current || azul.current || rojo.current || amarillo.current ||   blanco.current) {
             verde.current = false
             morado.current = false
             azul.current = false 
             rojo.current = false
             amarillo.current = false
+            blanco.current = false
 
             negro.current = true
         }
@@ -195,17 +209,33 @@ function Cuadricula(){
     }
 
     const manejoVerde = ()=> {
-        if (rojo.current || morado.current || azul.current || negro.current || amarillo.current) {
+        if (rojo.current || morado.current || azul.current || negro.current || amarillo.current || blanco.current) {
             rojo.current = false
             morado.current = false
             azul.current = false 
             negro.current = false
             amarillo.current = false
+            blanco.current = false
 
             verde.current = true
         }
 
         return verde.current = true 
+    }
+
+    const manejoBlanco = ()=> {
+        if (rojo.current || morado.current || azul.current || negro.current || amarillo.current || verde.current) {
+            rojo.current = false
+            morado.current = false
+            azul.current = false 
+            negro.current = false
+            amarillo.current = false
+            verde.current = false
+
+            blanco.current = true
+        }
+
+        return blanco.current = true 
     }
 
     return(
@@ -216,7 +246,7 @@ function Cuadricula(){
                 </div>
             </div>
 
-            <div className="manejo-colores-cuadricula">
+            <div className="manejo-colores">
                 <div className="manejo-colores-alineamiento">
                     <div>
                         <button className="rojo" onClick={manejoRojo}>
@@ -250,6 +280,11 @@ function Cuadricula(){
 
                     <div>
                         <button className="verde" onClick={manejoVerde}>
+
+                        </button>
+                    </div>
+                    <div>
+                        <button className="blanco" onClick={manejoBlanco}>
 
                         </button>
                     </div>

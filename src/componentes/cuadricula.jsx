@@ -3,8 +3,6 @@ import "../estilos/pixel.css"
 
 function Cuadricula(){
 
-    const [activo, setActivo] = useState(false)
-    const [activoPixel, setActivoPixel] = useState(false)
     const [colorRojo, setColorRojo] = useState(false) 
     const [colorBlanco, setBlanco] = useState(false)
     const [colorMorado, setColorMorado] = useState(false)
@@ -40,17 +38,6 @@ function Cuadricula(){
             [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
     ])
 
-    //mostrar la cuadricula en pantalla
-    const manejadorActivo = ()=> {
-        setActivo(!activo)
-        setActivoPixel(false)
-    }
-
-    const manejadorActivoPixel = ()=> {
-        setActivoPixel(!activoPixel)
-        setActivo(false)
-    }
-
 //Se encarga de renderizar los elementos
     const mostrarCuadricula = ()=> {
        return cuadricula.map((elementoFila, indiceFila) => {
@@ -78,31 +65,31 @@ function Cuadricula(){
             valorPixel[fila][columna] = 2
             console.log("Estoy rojito")
             setCuadricula(valorPixel)
-            setColorRojo(!rojo)
+            setColorRojo(!colorRojo)
         } else if (morado.current) {
             valorPixel[fila][columna] = 3
             setCuadricula(valorPixel)
-            setColorMorado(!morado)
+            setColorMorado(!colorMorado)
         } else if (azul.current) {
             valorPixel[fila][columna] = 4
             setCuadricula(valorPixel)
-            setAzul(!azul)
+            setAzul(!colorAzul)
         } else if (amarillo.current) {
             valorPixel[fila][columna] = 5
             setCuadricula(valorPixel)
-            setAmarillo(!amarillo)
+            setAmarillo(!colorAmarillo)
         } else if (negro.current) {
             valorPixel[fila][columna] = 6
             setCuadricula(valorPixel)
-            setNegro(!negro)
+            setNegro(!colorNegro)
         } else if (verde.current) {
             valorPixel[fila][columna] = 7
             setCuadricula(valorPixel)
-            setVerde(!verde)
+            setVerde(!colorVerde)
         } else if (blanco.current) {
             valorPixel[fila][columna] = 8
             setCuadricula(valorPixel)
-            setBlanco(!blanco)
+            setBlanco(!colorBlanco)
         }
     }
 

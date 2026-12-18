@@ -4,8 +4,6 @@ import "../estilos/nuevosPixeles.css"
 function Pixel (){
 
     //Colores para los renders
-    const [activo, setActivo] = useState(false)
-    const [activoPixel, setActivoPixel] = useState(false)
     const [rojo, setRojo] = useState(false)
     const [blanco, setBlanco] = useState(false)
     const [morado, SetMorado] = useState(false)
